@@ -10,6 +10,8 @@ Una demostración técnica para evaluar si dos registros de motor ofrecen una ba
 
 **Demo experimental · JavaScript · Datos sintéticos reproducibles · Fuentes públicas documentadas · Adaptadores CSV experimentales**
 
+[Ejecutar localmente](#ejecutar-la-aplicación) · [Escenarios](#qué-incluye-la-demostración) · [Reconocimiento de canales](docs/CHANNEL_RECOGNITION.md) · [Calidad y límites](docs/QUALITY_GATES.md)
+
 </div>
 
 ---
@@ -21,6 +23,18 @@ Superponer dos curvas no demuestra que las mediciones sean comparables. Antes de
 **Datalog Comparison** explora ese paso previo. La aplicación reúne controles independientes y presenta sus resultados de forma explicable: qué se pudo comprobar, qué requiere revisión y qué incompatibilidad impide continuar.
 
 Es una muestra acotada de ingeniería de software aplicada al análisis de registros de motor. **No es un producto de taller, un sistema de diagnóstico ni una herramienta de calibración.**
+
+## Dirección de producto y desarrollo asistido por IA
+
+Este repositorio es un proyecto personal que conduzco como **Product Owner y responsable del producto**. La IA generativa forma parte del proceso de desarrollo: la utilizo para explorar alternativas, implementar componentes y acelerar iteraciones. Mi responsabilidad es convertir el problema en un producto con reglas verificables:
+
+- Defino el objetivo, el alcance, los escenarios de uso y las prioridades.
+- Investigo formatos, herramientas y antecedentes; distingo evidencia pública, datos sintéticos y supuestos.
+- Establezco contratos, reglas de compatibilidad, límites de interpretación y criterios de aceptación.
+- Guío y reviso la implementación asistida por IA, incluyendo arquitectura, seguridad e integridad de datos.
+- Ejecuto pruebas y reviso los resultados; cuando la solución no coincide con el comportamiento esperado, corrijo los requisitos y conduzco otra iteración.
+
+**La IA se usa para desarrollar el proyecto, no como motor externo de análisis en la aplicación.** El reconocimiento de canales descrito más adelante es determinista y local; no envía registros a servicios de IA.
 
 ## Qué incluye la demostración
 
@@ -232,9 +246,8 @@ La implementación separa la presentación de las reglas de dominio. La matriz n
 - Haltech NSP reconoce dos layouts experimentales de CSV con marcador %DataLog% (encabezado tipado y bloques Channel/ID/Type); no representa compatibilidad universal.
 - Dynojet PowerCore/WinPEP utiliza mapeo guiado y no lee archivos nativos ni presupone un esquema fijo. No se encontró una exportación CSV cruda pública para validarlo de extremo a extremo.
 - TunerStudio/MegaSquirt admite exportaciones de texto MSL tabuladas y CSV clásico con metadatos; es experimental y no lee binarios `.mlg` ni `.ms3`.
-- TunerStudio/MegaSquirt admite texto MSL y export CSV clásico; no lee binarios `.mlg` ni `.ms3`.
 - La comparación entre dos archivos importados no es sincronizada ni punto a punto: no alinea relojes, no interpola y no calcula diferencias entre muestras emparejadas.
-- No demuestra equivalencia física, sincroniza relojes ni prueba que dos señales representen la misma magnitud. La normalización de unidades admitidas queda registrada.
+- No demuestra equivalencia física, no sincroniza relojes ni prueba que dos señales representen la misma magnitud. La normalización de unidades admitidas queda registrada.
 - ECU/logger y dinamómetro son fuentes diferentes; no se deben mezclar por defecto.
 - No escribe, modifica ni programa una ECU; tampoco diagnostica fallas, demuestra causalidad o emite recomendaciones de calibración validadas.
 
